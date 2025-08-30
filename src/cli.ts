@@ -19,9 +19,9 @@ async function main() {
   }
 
   if (choice === "start") {
-    p.log.info("Starting Sinch Simulator...");
+    p.log.info("Starting Sinch Simulator with --hot (HMR enabled)...");
 
-    const proc = Bun.spawn(["bun", "src/server.ts"], {
+    const proc = Bun.spawn(["bun", "--hot", "src/server.ts"], {
       stdout: "inherit", // Show server output directly
       stderr: "inherit", // Show server errors directly
     });
