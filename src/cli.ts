@@ -13,7 +13,26 @@ async function main() {
     ],
   });
 
-  p.outro("Goodbye!");
+  if (p.isCancel(choice)) {
+    p.outro("Goodbye!");
+    return;
+  }
+
+  if (choice === "start") {
+    p.log.info("Starting Sinch Simulator...");
+
+    const proc = Bun.spawn(["bun", "src/server.ts"], {
+      stdout: "inherit", // Show server output directly
+      stderr: "inherit", // Show server errors directly
+    });
+
+    // The CLI will now wait here until the user stops the server (e.g., with CTRL+C)
+    await proc.exited;
+
+    p.outro("Simulator stopped.");
+  } else {
+    p.outro("Goodbye!");
+  }
 }
 
 main().catch(console.error);
